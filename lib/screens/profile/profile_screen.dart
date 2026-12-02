@@ -1,8 +1,8 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_primary_button.dart';
 import '../../core/widgets/app_text_field.dart';
@@ -332,7 +332,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
         // ▼ Sentry: тестові кнопки, видно лише в режимі розробки
-        if (kDebugMode) ...[
+        // Тестові кнопки Sentry лише в dev-конфігурації (лаб. №7).
+        if (AppConfig.showDebugTools) ...[
           const SizedBox(height: 8),
           TextButton(
             onPressed: _sendHandledTestError,

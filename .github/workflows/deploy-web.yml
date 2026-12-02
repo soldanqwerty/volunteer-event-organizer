@@ -1,0 +1,59 @@
+# CI/CD для VolunteerHub (лаб. №7, завдання 2).
+# Після кожного пушу в main або lab7: отримання коду, встановлення
+# залежностей, flutter analyze, flutter test, збирання вебзастосунку з
+# prod-конфігурацією та розгортання на Firebase Hosting.
+name: Build & deploy web (prod)
+
+on:
+  push:
+    branches: [main, lab7]
+  workflow_dispatch: # ручний запуск з вкладки Actions
+
+concurrency:
+  group: deploy-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Отримати вихідний код
+        uses: actions/checkout@v4
+
+      - name: Встановити Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Версія Flutter
+        run: flutter --version
+
+      - name: Встановити залежності
+        run: flutter pub get
+
+      - name: Статичний аналіз
+        run: flutter analyze
+
+      - name: Тести
+        run: flutter test
+
+      - name: Зібрати вебзастосунок (prod)
+        run: flutter build web --release --dart-define-from-file=config/prod.json
+
+      - name: Зберегти збірку як артефакт
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build-prod
+          path: build/web
+          retention-days: 7
+
+      - name: Розгорнути на Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VOLUNTEER_HUB_24780 }}
+          channelId: live
+          projectId: volunteer-hub-24780

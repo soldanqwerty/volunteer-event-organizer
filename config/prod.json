@@ -1,0 +1,7 @@
+{
+  "APP_ENV": "prod",
+  "APP_NAME": "VolunteerHub",
+  "SENTRY_ENVIRONMENT": "production",
+  "SHOW_ENV_BANNER": false,
+  "SHOW_DEBUG_TOOLS": false
+}

@@ -1,0 +1,20 @@
+{
+  // Конфігурації запуску для VS Code (Run and Debug → вибрати dev або prod).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "VolunteerHub (dev)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": ["-d", "chrome", "--dart-define-from-file=config/dev.json"]
+    },
+    {
+      "name": "VolunteerHub (prod)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": ["-d", "chrome", "--dart-define-from-file=config/prod.json"]
+    }
+  ]
+}

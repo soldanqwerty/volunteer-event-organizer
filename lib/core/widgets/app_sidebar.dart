@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../config/app_config.dart';
+
 /// Reusable left sidebar: branding, navigation items, and a monthly
 /// contribution summary card. Matches the sidebar shown in both the
 /// "Home" and "Profile settings" mockups.
@@ -52,7 +54,7 @@ class AppSidebar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'VolunteerHub',
+                      AppConfig.appName,
                       style: Theme.of(context).textTheme.titleSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),

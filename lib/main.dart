@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
+import 'core/config/app_config.dart';
 import 'core/config/supabase_config.dart';
 import 'core/theme/app_theme.dart';
 import 'data/repositories/auth_repository.dart';
@@ -23,7 +24,8 @@ Future<void> main() async {
   await SentryFlutter.init(
     (options) {
       options.dsn = 'https://ecf310400cc630d7421674c73766f288@o4512324963729408.ingest.de.sentry.io/4512324978999376';
-      options.environment = 'development';
+      // dev або prod — залежить від конфігурації запуску (лаб. №7).
+      options.environment = AppConfig.sentryEnvironment;
       // Не збирати персональні дані (IP, email) у звітах.
       options.sendDefaultPii = false;
     },
@@ -83,9 +85,19 @@ class VolunteerHubApp extends StatelessWidget {
     final uid = context.select<AuthModel, String?>((m) => m.user?.uid);
 
     final app = MaterialApp(
-      title: 'VolunteerHub',
+      // На вебі title стає заголовком вкладки браузера.
+      title: AppConfig.appName,
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
+      // У dev-конфігурації поверх усіх екранів показується стрічка «DEV».
+      builder: (context, child) => AppConfig.showEnvBanner
+          ? Banner(
+              message: AppConfig.env.toUpperCase(),
+              location: BannerLocation.topEnd,
+              color: Colors.deepOrange,
+              child: child!,
+            )
+          : child!,
       home: const AuthGate(),
     );
 

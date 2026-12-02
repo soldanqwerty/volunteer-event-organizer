@@ -34,8 +34,11 @@ jobs:
       - name: Встановити залежності
         run: flutter pub get
 
+      # Збірка зупиняється на попередженнях і помилках. Підказки рівня
+      # info (наприклад, про застарілі API в новіших версіях Flutter)
+      # лише виводяться в лог.
       - name: Статичний аналіз
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Тести
         run: flutter test
